@@ -1,0 +1,22 @@
+[gd_scene load_steps=4 format=3 uid="uid://g16whrec2rtw"]
+
+[ext_resource type="Script" uid="uid://cp1hs1yn8bvt0" path="res://scenes/order_dropoff.gd" id="1_wsbb7"]
+[ext_resource type="Texture2D" uid="uid://bxhb2gfbh8g0v" path="res://assets/sprites/d_point1-removebg-preview.png" id="2_ca8cx"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ca8cx"]
+size = Vector2(166, 125)
+
+[node name="OrderDropoff" type="Area2D"]
+collision_mask = 5
+script = ExtResource("1_wsbb7")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(1.0000001, -125)
+scale = Vector2(1.2681875, 1.2681875)
+texture = ExtResource("2_ca8cx")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(8, 0)
+shape = SubResource("RectangleShape2D_ca8cx")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

@@ -1,0 +1,40 @@
+[gd_scene load_steps=5 format=3 uid="uid://cyjbyicpw52ho"]
+
+[ext_resource type="Script" uid="uid://bjj7p5meb8t6y" path="res://scenes/order.gd" id="1_vlord"]
+[ext_resource type="Texture2D" uid="uid://crtmddwrca4df" path="res://assets/sprites/balatat_order-removebg-preview.png" id="2_hd327"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hd327"]
+size = Vector2(500.00043, 500.00037)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_n4vyv"]
+size = Vector2(500.00024, 500.00012)
+
+[node name="Order" type="RigidBody2D"]
+scale = Vector2(0.1, 0.1)
+collision_layer = 128
+collision_mask = 64
+mass = 0.1
+contact_monitor = true
+max_contacts_reported = 1
+script = ExtResource("1_vlord")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+z_index = 1000
+position = Vector2(3.7499888, -6.0999994)
+scale = Vector2(0.21499996, 0.22359996)
+texture = ExtResource("2_hd327")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(4.999996, 4.7683693e-07)
+scale = Vector2(0.09999988, 0.09999988)
+shape = SubResource("RectangleShape2D_hd327")
+
+[node name="GroundDetector" type="Area2D" parent="."]
+position = Vector2(0, 9.536743e-07)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="GroundDetector"]
+position = Vector2(4.999996, -3.8146966e-06)
+scale = Vector2(0.099999934, 0.099999934)
+shape = SubResource("RectangleShape2D_n4vyv")
+
+[connection signal="body_entered" from="GroundDetector" to="." method="_on_ground_detector_body_entered"]

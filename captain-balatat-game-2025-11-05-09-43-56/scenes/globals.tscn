@@ -1,0 +1,20 @@
+[gd_scene load_steps=3 format=3 uid="uid://dwhpxrd84ar77"]
+
+[ext_resource type="Script" uid="uid://b7xas50p35h0q" path="res://scenes/globals.gd" id="1_yndqf"]
+[ext_resource type="AudioStream" uid="uid://cpst6msq50cb5" path="res://assets/sounds/music/mejwez.mp3" id="2_uf85h"]
+
+[node name="Control" type="Control"]
+process_mode = 3
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_yndqf")
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("2_uf85h")
+volume_db = -18.0
+autoplay = true
+bus = &"Music"
